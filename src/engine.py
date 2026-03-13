@@ -146,5 +146,5 @@ class TRIZEngine:
         num = sum(b.weight for b in benefits)
         den = sum(c.weight for c in costs) + sum(h.weight for h in harms)
         if den == 0:
-            return 9999.0 # Infinity
+            return float('inf') # Infinity
         return round(num / den, 2)

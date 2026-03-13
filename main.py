@@ -18,15 +18,7 @@ except ImportError:
 
 from src.engine import TRIZEngine
 from src.models import IdealityFactor, EngineeringParameter
-
-# --- Resource Path Handling (PyInstaller Support) ---
-def resource_path(relative_path):
-    """ Get absolute path to resource, works for dev and for PyInstaller """
-    try:
-        base_path = sys._MEIPASS
-    except Exception:
-        base_path = os.path.dirname(os.path.abspath(__file__))
-    return os.path.join(base_path, relative_path)
+from src.utils import resource_path
 
 # Initialize Console
 if RICH_AVAILABLE:

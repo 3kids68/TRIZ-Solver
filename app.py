@@ -6,7 +6,7 @@ import webbrowser
 from fastapi import FastAPI, HTTPException, Body, File
 from fastapi.responses import FileResponse, RedirectResponse
 from fastapi.staticfiles import StaticFiles
-from pydantic import BaseModel
+from pydantic import BaseModel, Field
 from typing import List, Optional
 
 # 內部模組
@@ -39,11 +39,11 @@ if not os.path.isdir(static_dir):
 app.mount("/static", StaticFiles(directory=static_dir), name="static")
 
 class NormalizeRequest(BaseModel):
-    text: str
+    text: str = Field(..., max_length=1000)
 
 class SolveRequest(BaseModel):
-    improving_id: int
-    worsening_id: int
+    improving_id: int = Field(..., ge=1, le=39)
+    worsening_id: int = Field(..., ge=1, le=39)
 
 from fastapi.responses import RedirectResponse
 

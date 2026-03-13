@@ -7,6 +7,7 @@ class TRIZEngine:
     def __init__(self, data_dir: str):
         self.data_dir = data_dir
         self.parameters: Dict[int, EngineeringParameter] = {}
+        self._lower_keywords: Dict[int, List[str]] = {}
         self.principles: Dict[int, InventivePrinciple] = {}
         self.matrix: Dict[str, List[int]] = {}
         self._load_data()
@@ -17,7 +18,9 @@ class TRIZEngine:
             with open(os.path.join(self.data_dir, "parameters.json"), "r", encoding="utf-8") as f:
                 params_data = json.load(f)
                 for p in params_data:
-                    self.parameters[p["id"]] = EngineeringParameter(**p)
+                    param_obj = EngineeringParameter(**p)
+                    self.parameters[p["id"]] = param_obj
+                    self._lower_keywords[p["id"]] = [kw.lower() for kw in param_obj.keywords]
         except Exception as e:
             print(f"Error loading parameters: {e}")
 
@@ -53,9 +56,10 @@ class TRIZEngine:
         for param in self.parameters.values():
             score = 0
             matched_kws = []
-            for kw in param.keywords:
+            # Use precomputed lowercase keywords alongside original keywords
+            for kw, kw_lower in zip(param.keywords, self._lower_keywords[param.id]):
                 # Simple substring match
-                if kw.lower() in user_text:
+                if kw_lower in user_text:
                     score += 1
                     matched_kws.append(kw)
             

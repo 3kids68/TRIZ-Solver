@@ -3,11 +3,10 @@ import os
 import threading
 import time
 import webbrowser
-from fastapi import FastAPI, HTTPException, Body, File
+from fastapi import FastAPI, HTTPException
 from fastapi.responses import FileResponse, RedirectResponse
 from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel
-from typing import List, Optional
 
 # 內部模組
 from src.engine import TRIZEngine

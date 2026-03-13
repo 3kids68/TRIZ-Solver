@@ -12,17 +12,8 @@ from typing import List, Optional
 # 內部模組
 from src.engine import TRIZEngine
 from src.models import SolutionReport, EngineeringParameter
+from utils import resource_path
 
-# --- 資源路徑處理 (關鍵：支援 PyInstaller) ---
-def resource_path(relative_path):
-    """ Get absolute path to resource, works for dev and for PyInstaller """
-    try:
-        # PyInstaller creates a temp folder and stores path in _MEIPASS
-        base_path = sys._MEIPASS
-    except Exception:
-        base_path = os.path.dirname(os.path.abspath(__file__))
-
-    return os.path.join(base_path, relative_path)
 
 app = FastAPI(title="TRIZ Solver API")
 

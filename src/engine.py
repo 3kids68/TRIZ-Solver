@@ -17,6 +17,8 @@ class TRIZEngine:
             with open(os.path.join(self.data_dir, "parameters.json"), "r", encoding="utf-8") as f:
                 params_data = json.load(f)
                 for p in params_data:
+                    if "keywords" in p and p["keywords"]:
+                        p["keywords"] = [kw.lower() for kw in p["keywords"]]
                     self.parameters[p["id"]] = EngineeringParameter(**p)
         except Exception as e:
             print(f"Error loading parameters: {e}")
@@ -32,7 +34,7 @@ class TRIZEngine:
 
         # Load Matrix
         try:
-            with open(os.path.join(self.data_dir, "matrix.json"), "r", encoding="utf-8") as f:
+            with open(os.path.join(self.data_dir, "matrix.json"), "r", encoding="utf-8-sig") as f:
                 self.matrix = json.load(f)
         except Exception as e:
             print(f"Error loading matrix: {e}")
@@ -55,7 +57,7 @@ class TRIZEngine:
             matched_kws = []
             for kw in param.keywords:
                 # Simple substring match
-                if kw.lower() in user_text:
+                if kw in user_text:
                     score += 1
                     matched_kws.append(kw)
             

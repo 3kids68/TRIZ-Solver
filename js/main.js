@@ -135,14 +135,33 @@ async function solveContradiction() {
         report.suggested_principles.forEach(p => {
             const card = document.createElement('div');
             card.className = 'principle-card';
-            card.innerHTML = `
-                <div class="principle-header">
-                    <span class="p-name">${p.name}</span>
-                    <span class="p-id">#${p.id}</span>
-                </div>
-                <div class="p-desc">${p.description}</div>
-                <div class="p-examples">Ex: ${p.examples.join(', ')}</div>
-            `;
+
+            const header = document.createElement('div');
+            header.className = 'principle-header';
+
+            const nameSpan = document.createElement('span');
+            nameSpan.className = 'p-name';
+            nameSpan.textContent = p.name;
+
+            const idSpan = document.createElement('span');
+            idSpan.className = 'p-id';
+            idSpan.textContent = `#${p.id}`;
+
+            header.appendChild(nameSpan);
+            header.appendChild(idSpan);
+
+            const descDiv = document.createElement('div');
+            descDiv.className = 'p-desc';
+            descDiv.textContent = p.description;
+
+            const examplesDiv = document.createElement('div');
+            examplesDiv.className = 'p-examples';
+            examplesDiv.textContent = `Ex: ${p.examples.join(', ')}`;
+
+            card.appendChild(header);
+            card.appendChild(descDiv);
+            card.appendChild(examplesDiv);
+
             container.appendChild(card);
         });
 
